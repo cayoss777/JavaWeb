@@ -15,7 +15,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Login gg</title>
+        <title>JSP Login cayoff</title>
         <meta charset="UTF-8">
         <title>Login java</title>
         <style>
@@ -89,7 +89,7 @@
                 border-top: 1px solid #ddd;
             }
         </style>
-     
+     <script src="https://accounts.google.com/gsi/client" async defer></script>
     </head>
     <body>
 
@@ -129,14 +129,16 @@
     </div>
 </div>
 
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 <script>
     let initialized = false;
 
     function handleCredentialResponse(response) {
         const idToken = response.credential;
-       // fetch("LogueosServlet?action=google", {
-       fetch("/WebCole/LogueosServlet?action=google", {
+        const contextPath = window.location.pathname.substring(0, window.location.pathname.indexOf("/", 1));
+        fetch(contextPath + "/LogueosServlet?action=google",{
+        //fetch("/LogueosServlet?action=google", {
+       //fetch("/WebCole/LogueosServlet?action=google", {
        
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
